@@ -9,7 +9,7 @@ const assert = require("node:assert/strict");
 const { readFileSync, readdirSync } = require("node:fs");
 const { join } = require("node:path");
 const { DEFAULT_SRC, DEFAULT_DOMAINS, settings, trackerTag } = require("../scripts/inject-umami.js");
-const { footer } = require("../scripts/inject-version.js");
+const { renderPage } = require("../scripts/build-gallery.js");
 
 const ROOT = join(__dirname, "..");
 const read = (path) => readFileSync(join(ROOT, path), "utf8");
@@ -36,6 +36,7 @@ function* sources(dir) {
 const ownCode = [
   ...sources("scripts"),
   ...sources("site"),
+  ...sources("gallery"),
   ...sources("utils"),
   ...sources("sketches"),
   "assets/html/index.html",
@@ -79,6 +80,7 @@ test("every key kept in the browser is named", () => {
     for (const m of code.matchAll(/const KEY = "([^"]+)"/g)) keys.add(m[1]);
   }
   assert.ok(keys.has("sketch-ui-settings"), "the control drawer's key is still found");
+  assert.ok(keys.has("sketchbook-banner"), "the banner's key is still found");
   for (const key of keys) assert.ok(text.includes(key), `the notice names ${key}`);
 });
 
@@ -91,6 +93,15 @@ test("no event is sent, as the notice says", () => {
   assert.doesNotMatch(trackerTag(settings({})), /data-auto-track="false"/);
 });
 
-test("the gallery's footer links to the notice", () => {
-  assert.match(footer("1.2.3"), /href="\/legal\/"[^>]*>Legal notice</);
+test("the gallery's page links to the notice and loads nothing from elsewhere, as it says", () => {
+  assert.match(text, /served by this site alone/);
+  const html = renderPage({ tree: require("../tree.json"), sketchbook: { total: 0, sketches: {} }, version: "1.2.3" });
+  assert.match(html, /href="\/legal\/"[^>]*>Legal notice</);
+  const loaded = [
+    ...html.matchAll(/<(?:script|img|iframe)\b[^>]*\bsrc="([^"]+)"/g),
+    ...html.matchAll(/<link rel="(?:stylesheet|preload|preconnect|icon)"[^>]*href="([^"]+)"/g),
+  ].map((m) => m[1]);
+  assert.ok(loaded.length > 400);
+  for (const url of loaded) assert.match(url, /^\/[^/]/, url);
+  assert.doesNotMatch(read("gallery/gallery.css"), /https?:|\/\//);
 });

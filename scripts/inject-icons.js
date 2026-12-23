@@ -1,9 +1,8 @@
 // The icon set and the web manifest in every built page's head
 // (COMMON-PROJECT-SPEC C11), after the build like the tracker
-// (inject-umami.js): the gallery's page comes from the sketch-gallery package
-// and the sketch pages from the one template, both with an inline 🌀 emoji as
-// their only icon — which iOS ignores, screenshotting the page for a
-// home-screen icon instead. The files themselves are site/'s, copied to the
+// (inject-umami.js): the sketch pages come from the one template, with an
+// inline 🌀 emoji as their only icon — which iOS ignores, screenshotting the
+// page for a home-screen icon instead — and the gallery's page declares none. The files themselves are site/'s, copied to the
 // built root by copy-site.js; scripts/build-icons.mjs draws them.
 //
 //   node scripts/inject-icons.js <dist folder>
