@@ -65,6 +65,8 @@ a:focus-visible, button:focus-visible, .search:focus-within { outline: 3px solid
 .masthead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; padding: clamp(36px, 5vw, 64px) var(--gutter) clamp(28px, 3.4vw, 44px); }
 .masthead h1 { font-size: clamp(44px, 8.4vw, 108px); line-height: .95; letter-spacing: -.045em; font-weight: 700; }
 .masthead p { flex: 0 1 400px; color: var(--muted); font-weight: 300; font-size: 17px; }
+.masthead p a { color: var(--light); }
+.masthead p a:hover { color: #fff; }
 
 .hero { display: flex; overflow: hidden; background: #000; }
 .hero a { flex: 1 0 150px; min-width: 0; }

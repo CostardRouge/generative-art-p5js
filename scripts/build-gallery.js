@@ -99,7 +99,7 @@ function renderPage({ tree, sketchbook, version }) {
     author: {
       "@type": "Person",
       name: "Steeve Pommier",
-      url: "https://www.steevepommier.com/",
+      url: "https://steevepommier.com/",
       sameAs: ["https://github.com/CostardRouge", "https://www.instagram.com/costardrouge.jpg/"],
     },
   })}</script>
@@ -123,7 +123,7 @@ try { if (localStorage.getItem("sketchbook-banner")) document.documentElement.cl
 
 <header class="masthead">
 <h1>Generative art</h1>
-<p>${total} creative coding sketches in ${all.length} series, written in p5.js by Steeve Pommier. Open source: every piece runs live in your browser, next to its code.</p>
+<p>${total} creative coding sketches in ${all.length} series, written in p5.js by <a href="https://steevepommier.com/" rel="author">Steeve Pommier</a>. Open source: every piece runs live in your browser, next to its code.</p>
 </header>
 
 <section class="hero" aria-label="Highlights">
