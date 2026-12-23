@@ -1,7 +1,7 @@
 {
-  "name": "My sketches using p5js — CostardRouge",
+  "name": "Generative art — p5.js sketches by Steeve Pommier",
   "short_name": "Sketches",
-  "description": "Steeve Pommier's p5.js sketches, browsable by group, each one running live.",
+  "description": "Steeve Pommier's generative art sketches in p5.js, browsable by series, each one running live.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
