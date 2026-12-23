@@ -67,9 +67,11 @@ test("the head says what the page is, and the version is escaped", () => {
   assert.match(html, /<meta name="description" content="[^"]*generative art[^"]*Creative coding[^"]*">/);
   assert.match(html, /<link rel="canonical" href="https:\/\/art\.steeve\.website\/">/);
   assert.match(html, /<h1>Generative art<\/h1>/);
+  assert.match(html, /<header.*<a href="https:\/\/steevepommier\.com\/"[^>]*>Steeve Pommier<\/a>.*<\/header>/s);
   assert.match(html, /<footer data-version="1\.0\.0&quot;&lt;">/);
   const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   assert.equal(data["@type"], "CollectionPage");
+  assert.ok(JSON.stringify(data).includes('"url":"https://steevepommier.com/"'));
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(ids).size, ids.length, "ids are unique");
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), id);

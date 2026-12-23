@@ -14,6 +14,7 @@ Codenames are drawing tools, in alphabetical order.
 - *Remix it*, under the sketches that also live in [Sketchbook](https://p5.steeve.website/), the author's current studio:
   it opens the same sketch there, with its settings to play with. An announcement at the top of the gallery points to
   Sketchbook too; closed once, it stays closed.
+- The author's name, at the top of the gallery, opens [his own site](https://steevepommier.com/).
 - The gallery's link now shows a title, a description and an image when it is shared.
 
 ### Changed
