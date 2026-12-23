@@ -8,6 +8,22 @@ Codenames are drawing tools, in alphabetical order.
 
 ## [Unreleased]
 
+### Added
+
+- A search over every sketch, filters by series, and an *Also in Sketchbook* filter.
+- *Remix it*, under the sketches that also live in [Sketchbook](https://p5.steeve.website/), the author's current studio:
+  it opens the same sketch there, with its settings to play with. An announcement at the top of the gallery points to
+  Sketchbook too; closed once, it stays closed.
+- The gallery's link now shows a title, a description and an image when it is shared.
+
+### Changed
+
+- The gallery has a new page, called what it is: *Generative art*. Six series open it, each showing four sketches until
+  you ask for all of them; the 39 others follow by name, with an index to jump to one. Sketches have readable names, and
+  previews load as you scroll. Every sketch keeps its address.
+- The page works without JavaScript, and lists every sketch for search engines.
+- The typeface is served by the gallery itself: opening the page no longer asks Google for anything.
+
 ## [1.1.0] - 2026-10-22 — Brush
 
 ### Added

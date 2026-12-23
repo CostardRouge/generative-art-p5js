@@ -1,18 +1,36 @@
 # generative-art-p5js
 
-The sketches of before the studio (`p5-templates`), published as a gallery on
-GitHub Pages: https://costardrouge.github.io/generative-art-p5js/
+About 450 generative art and creative coding sketches written in p5.js before the
+studio, browsable at https://art.steeve.website/. New sketches live in
+[Sketchbook](https://p5.steeve.website/) (`p5-templates`).
 
 Every sketch is a folder under `sketches/<group>/<name>/` with an `index.js`
 and an `index.html` that is a symlink to the one template,
 `assets/html/index.html`. `npm run build:tree` lists them into `tree.json`;
-`.github/workflows/deploy-github-pages.yaml` builds the gallery with the
-`sketch-gallery` package on every push to `main` and publishes it.
+`.github/workflows/deploy-github-pages.yaml` builds the gallery into `dist/`
+on every push to `main` and publishes it to GitHub Pages.
+
+## The gallery's page
+
+`npm run gallery:build` (`scripts/build-gallery.js`) writes the page as static
+HTML from `tree.json`, every sketch in it, and copies the sketches beside it.
+`gallery/` holds its stylesheet, its script (search, filters, *All N*, the
+announcement's dismissal), its typeface (Lexend Deca, OFL) and Sketchbook's
+four previews. `scripts/gallery-data.js` decides the order — the `FEATURED`
+series first, each with its four chosen sketches, then the others by name; not
+`tree.json`'s dates — the image strip (`HERO`) and the readable names.
+
+`gallery/sketchbook.json` lists the sketches Sketchbook also has, which the
+page links to it (*Remix it*), and how many Sketchbook holds. It is read from
+Sketchbook's sitemap by hand, then committed:
+
+    npm run sketchbook:sync
 
 ## Site files and icons
 
-`site/` holds what the gallery serves beside the sketch-gallery package's
-page: the icon set and the web manifest. After the build,
+`site/` holds what the gallery serves at its root beside its page: the icon
+set, the web manifest, the legal notice and `og-image.jpg`, the picture shown
+when the gallery's link is shared. After the build,
 `scripts/copy-site.js` copies it to the root of the built folder
 (`npm run site:copy`) and `scripts/inject-icons.js` writes the icon links,
 the manifest and the theme colour into every built page's head, in place of
@@ -23,7 +41,6 @@ sources and rasterises the PNGs and `favicon.ico` into `site/`; it runs by
 hand and its output is committed:
 
     npm i --no-save sharp && npm run icons
-    npm install --prefix ./node_modules/sketch-gallery   # the install pruned it
 
 The manifest says `display: browser`: an installed gallery opens in a normal
 browser window, so a sketch keeps its back button.
@@ -31,9 +48,9 @@ browser window, so a sketch keeps its back button.
 ## llms.txt
 
 `scripts/build-llms.js` (`npm run llms:build`) writes `/llms.txt` into the
-built folder after the build, from `tree.json` — the index the gallery itself
-draws from: a summary of the gallery, then one section per group in the
-gallery's order, each sketch with its live page and its source file. Nothing
+built folder after the build, from the same data as the page: a summary of the
+gallery, then one section per series in the gallery's order, each sketch with
+its live page, its source file and its page in Sketchbook when it has one. Nothing
 links to it; `SITE_URL` overrides the origin (`https://art.steeve.website`).
 
 ## Legal notice
@@ -64,8 +81,7 @@ Track and to drop the query and the fragment of an address.
 ## Versions
 
 The gallery carries one version, `version` in `package.json`, shown at the
-foot of its page: `scripts/inject-version.js` writes it into the built page
-after the build, like the tracker (`npm run version:inject`); the sketch
+foot of its page, written there by `scripts/build-gallery.js`; the sketch
 pages carry nothing. `CHANGELOG.md` says what each release brought;
 `.github/workflows/release.yml` tags and publishes each section once it
 reaches `main`, and `node .github/release.mjs check` holds the file to the
@@ -75,15 +91,16 @@ version before a pull request is merged.
 
 MIT (`LICENSE`): the sketches, their runtime in `utils/` and the scripts are
 Steeve Pommier's own work. The libraries vendored in `libraries/` (p5.js,
-three.js, simplex-noise, webmidi, CCapture…) keep their authors' licences.
+three.js, simplex-noise, webmidi, CCapture…) keep their authors' licences, and
+the typeface in `gallery/fonts/` is under the SIL Open Font License.
 
 ## Development
 
 Node 26 (`.nvmrc`; 22 is the floor), npm with `package-lock.json`. `npm ci`,
-then `npm install --prefix ./node_modules/sketch-gallery` (the gallery
-package ships no lockfile), `npm run gallery:build`, `npm run site:copy`, `npm run umami:inject`,
-`npm run icons:inject`, `npm run version:inject`, `npm run llms:build`: the built site is in `node_modules/sketch-gallery/dist`
-— an `npm ci` deletes it. `npm run lint` runs Biome over `scripts/` and `tests/` (the
+then `npm run gallery:build`, `npm run site:copy`, `npm run umami:inject`,
+`npm run icons:inject`, `npm run llms:build`: the built site is in `dist/`,
+to open with any static server.
+`npm run lint` runs Biome over `scripts/`, `gallery/` and `tests/` (the
 sketches and `utils/` are left as they were made, `biome.jsonc` says why);
 `npm test` runs Node's own test runner over `tests/` (no dependency).
 `.github/workflows/ci.yml` runs the lint, the tests and that build on every pull request

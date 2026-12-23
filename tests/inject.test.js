@@ -1,7 +1,7 @@
 // The scripts that write into the built gallery after the build: the
-// tracker (inject-umami.js), the icon set (inject-icons.js), the version
-// footer (inject-version.js), the page walker they share (html-files.js)
-// and the copy of site/ (copy-site.js), each on a small fake build.
+// tracker (inject-umami.js), the icon set (inject-icons.js), the page walker
+// they share (html-files.js) and the copy of site/ (copy-site.js), each on a
+// small fake build.
 
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -11,7 +11,6 @@ const { join, resolve } = require("node:path");
 const { execFileSync } = require("node:child_process");
 const umami = require("../scripts/inject-umami.js");
 const icons = require("../scripts/inject-icons.js");
-const version = require("../scripts/inject-version.js");
 const { htmlFiles } = require("../scripts/html-files.js");
 
 const ROOT = resolve(__dirname, "..");
@@ -87,20 +86,10 @@ test("icons: every file the tags name is in site/", () => {
   }
 });
 
-test("version: the footer escapes the version and links the releases and the notice", () => {
-  const html = version.footer('1.0.0"<');
-  assert.match(html, /data-version="1\.0\.0&quot;&lt;"/);
-  assert.match(html, /\/releases"/);
-  assert.match(html, /href="\/legal\/"/);
-  const once = version.inject(PAGE, "1.2.3");
-  assert.ok(once.indexOf("v1.2.3") < once.indexOf("</body>"));
-  assert.equal(version.inject(once, "1.2.3"), null);
-});
-
 test("copy-site: site/ lands at the built root, and an unbuilt folder is refused", () => {
   const dir = fakeBuild();
   run("copy-site.js", dir);
-  for (const file of ["manifest.webmanifest", "apple-touch-icon.png", "legal/index.html"]) {
+  for (const file of ["manifest.webmanifest", "apple-touch-icon.png", "og-image.jpg", "legal/index.html"]) {
     assert.ok(existsSync(join(dir, file)), file);
   }
   const empty = mkdtempSync(join(tmpdir(), "empty-"));

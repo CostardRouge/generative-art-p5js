@@ -8,10 +8,7 @@
 //
 //   npm i --no-save sharp   (once; deliberately NOT a dependency: this runs by
 //                           hand, and CI would pay for a native install on
-//                           every job. A top-level install prunes the gallery
-//                           package's own dependencies: run
-//                           `npm install --prefix ./node_modules/sketch-gallery`
-//                           again before the next build.)
+//                           every job.)
 //   npm run icons
 //
 // Re-run after changing the drawing and commit the sources and the PNGs
@@ -24,8 +21,8 @@ import { fileURLToPath } from "node:url";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 
-// The gallery's own two colours (sketch-gallery's --dark-color and
-// --light-color), so the icon belongs to the page it stands for.
+// The gallery's own two colours (gallery/gallery.css's --dark and
+// --light), so the icon belongs to the page it stands for.
 export const DARK = "#1e1d1d";
 export const LIGHT = "#f9f7f2";
 

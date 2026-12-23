@@ -1,12 +1,9 @@
 name: Build and Deploy to github-pages
 
-# Every push to main rebuilds the gallery and publishes
-# node_modules/sketch-gallery/dist to the gh-pages branch, which GitHub Pages
-# serves at art.steeve.website (the custom domain is set in the repository's
-# Pages settings; the branch keeps its CNAME). What is published has not
-# changed since 2026-10-19 — the toolchain did: Node from .nvmrc, npm ci on
-# the lockfile, the actions on their current majors, a named runner
-# (ubuntu-latest moves to Ubuntu 26 from 2026-10-19).
+# Every push to main rebuilds the gallery (scripts/build-gallery.js) and
+# publishes dist/ to the gh-pages branch, which GitHub Pages serves at
+# art.steeve.website (the custom domain is set in the repository's Pages
+# settings; the branch keeps its CNAME).
 
 on:
   push:
@@ -30,11 +27,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      # The gallery package ships no lockfile, hence its own install after npm ci.
       - name: Install and Build 🔧
         run: |
           npm ci
-          npm install --prefix ./node_modules/sketch-gallery
           npm run gallery:build
       # The gallery's own files (site/: the icon set, the manifest) copied to
       # the built root, before the injections so its pages get them too.
@@ -49,10 +44,6 @@ jobs:
       # (scripts/inject-icons.js), replacing the emoji favicon.
       - name: Write the icons 🌀
         run: npm run icons:inject
-      # The version at the foot of the gallery's page (scripts/inject-version.js),
-      # read from package.json: rule 4 of CLAUDE.md.
-      - name: Show the version 🏷️
-        run: npm run version:inject
       # The llms.txt at the built root, generated from tree.json
       # (scripts/build-llms.js).
       - name: Write llms.txt 🤖
@@ -61,4 +52,4 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           branch: gh-pages
-          folder: node_modules/sketch-gallery/dist
+          folder: dist

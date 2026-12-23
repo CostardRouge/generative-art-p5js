@@ -8,13 +8,12 @@
     "scripts": {
         "lint": "biome lint .",
         "test": "node --test \"tests/**/*.test.js\"",
-        "gallery:deploy": "sketch-gallery deploy / tree.json assets libraries utils sketches",
-        "gallery:build": "sketch-gallery build / tree.json assets libraries utils sketches",
-        "site:copy": "node ./scripts/copy-site.js node_modules/sketch-gallery/dist",
-        "umami:inject": "node ./scripts/inject-umami.js node_modules/sketch-gallery/dist",
-        "version:inject": "node ./scripts/inject-version.js node_modules/sketch-gallery/dist",
-        "llms:build": "node ./scripts/build-llms.js node_modules/sketch-gallery/dist",
-        "icons:inject": "node ./scripts/inject-icons.js node_modules/sketch-gallery/dist",
+        "gallery:build": "node ./scripts/build-gallery.js",
+        "sketchbook:sync": "node ./scripts/sync-sketchbook.js",
+        "site:copy": "node ./scripts/copy-site.js dist",
+        "umami:inject": "node ./scripts/inject-umami.js dist",
+        "llms:build": "node ./scripts/build-llms.js dist",
+        "icons:inject": "node ./scripts/inject-icons.js dist",
         "icons": "node ./scripts/build-icons.mjs",
         "build:tree": "node ./scripts/build-tree.js sketches tree.json",
         "prebuild:previews": "npm run build:tree",
@@ -23,7 +22,6 @@
     "devDependencies": {
         "@biomejs/biome": "^2.6.8",
         "chrome-aws-lambda": "^10.1.0",
-        "puppeteer-core": "^10.4.0",
-        "sketch-gallery": "github:CostardRouge/sketch-gallery#0.0.15"
+        "puppeteer-core": "^10.4.0"
     }
 }
