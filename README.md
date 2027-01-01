@@ -1,108 +1,74 @@
-# generative-art-p5js
+<div align="center">
 
-About 450 generative art and creative coding sketches written in p5.js before the
-studio, browsable at https://art.steeve.website/. New sketches live in
-[Sketchbook](https://p5.steeve.website/) (`p5-templates`).
+<img src="site/icon.svg" width="88" alt="">
 
-Every sketch is a folder under `sketches/<group>/<name>/` with an `index.js`
-and an `index.html` that is a symlink to the one template,
-`assets/html/index.html`. `npm run build:tree` lists them into `tree.json`;
-`.github/workflows/deploy-github-pages.yaml` builds the gallery into `dist/`
-on every push to `main` and publishes it to GitHub Pages.
+# Generative art in p5.js
 
-## The gallery's page
+**About 450 animated sketches, made by hand between 2021 and 2025.**<br>
+They all play in your browser, in the gallery.
 
-`npm run gallery:build` (`scripts/build-gallery.js`) writes the page as static
-HTML from `tree.json`, every sketch in it, and copies the sketches beside it.
-`gallery/` holds its stylesheet, its script (search, filters, *All N*, the
-announcement's dismissal), its typeface (Lexend Deca, OFL) and Sketchbook's
-four previews. `scripts/gallery-data.js` decides the order — the `FEATURED`
-series first, each with its four chosen sketches, then the others by name; not
-`tree.json`'s dates — the image strip (`HERO`) and the readable names.
+[**Open the gallery**](https://art.steeve.website/) · [**Go to Sketchbook, its successor**](https://p5.steeve.website)
 
-`gallery/sketchbook.json` lists the sketches Sketchbook also has, which the
-page links to it (*Remix it*), and how many Sketchbook holds. It is read from
-Sketchbook's sitemap by hand, then committed:
+</div>
 
-    npm run sketchbook:sync
+> [!IMPORTANT]
+> **This project is finished, and [Sketchbook](https://p5.steeve.website) takes over from it.**
+> New sketches are made there, and only there. This repository stays as an archive of the earlier ones.
 
-## Site files and icons
+## Sketchbook, where it goes on
 
-`site/` holds what the gallery serves at its root beside its page: the icon
-set, the web manifest, the legal notice and `og-image.jpg`, the picture shown
-when the gallery's link is shared. After the build,
-`scripts/copy-site.js` copies it to the root of the built folder
-(`npm run site:copy`) and `scripts/inject-icons.js` writes the icon links,
-the manifest and the theme colour into every built page's head, in place of
-the 🌀 emoji the pages carried (`npm run icons:inject`); the template in
-`assets/html/` is not touched. The drawing — a light spiral on the gallery's
-dark ground — lives in `scripts/build-icons.mjs`, which writes the three SVG
-sources and rasterises the PNGs and `favicon.ico` into `site/`; it runs by
-hand and its output is committed:
+<a href="https://p5.steeve.website/sketches"><img src=".github/readme/sketchbook.webp" width="100%" alt="Twelve sketches of Sketchbook playing side by side: an iridescent tunnel, ribbons, an ice crystal, tree rings, lava, sand, a flower of petals and a braid"></a>
 
-    npm i --no-save sharp && npm run icons
+Here, a sketch plays and you watch it. **In Sketchbook, you make it yours**: every sketch has sliders, and what you get
+can be exported as a video or an image. It runs in the browser, with nothing to install.
 
-The manifest says `display: browser`: an installed gallery opens in a normal
-browser window, so a sketch keeps its back button.
+[**Open Sketchbook**](https://p5.steeve.website) · [**Its code**](https://github.com/CostardRouge/p5-templates)
 
-## llms.txt
+Many sketches of this archive are there too. In the gallery, look for *Remix it* under a sketch.
 
-`scripts/build-llms.js` (`npm run llms:build`) writes `/llms.txt` into the
-built folder after the build, from the same data as the page: a summary of the
-gallery, then one section per series in the gallery's order, each sketch with
-its live page, its source file and its page in Sketchbook when it has one. Nothing
-links to it; `SITE_URL` overrides the origin (`https://art.steeve.website`).
+## What is in the archive
 
-## Legal notice
+46 series. Here are six to start with; click one to see its sketches.
 
-`site/legal/index.html` is the legal notice, served at `/legal/` and linked
-from the gallery's footer beside the version: the publisher, the host, what
-the audience measurement sends and what the browser keeps, with a switch that
-stops counting this browser's visits (it sets `umami.disabled`, Umami's own
-opt-out key). `tests/legal.test.js` (`npm test`) holds it to the code.
+<table>
+  <tr>
+    <td width="33%"><a href="https://art.steeve.website/#flowers"><img src=".github/readme/series-flowers.webp" alt="Three rainbow flowers in a row"></a></td>
+    <td width="33%"><a href="https://art.steeve.website/#worms"><img src=".github/readme/series-worms.webp" alt="Eight glowing petals around a dark star"></a></td>
+    <td width="33%"><a href="https://art.steeve.website/#neon"><img src=".github/readme/series-neon.webp" alt="A zigzagging neon tube"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Flowers</b></td>
+    <td align="center"><b>Worms</b></td>
+    <td align="center"><b>Neon</b></td>
+  </tr>
+  <tr>
+    <td><a href="https://art.steeve.website/#torsade"><img src=".github/readme/series-torsade.webp" alt="Rows of coloured dots waving like a flag"></a></td>
+    <td><a href="https://art.steeve.website/#spirals"><img src=".github/readme/series-spirals.webp" alt="A rainbow spiral of sticks"></a></td>
+    <td><a href="https://art.steeve.website/#pulse"><img src=".github/readme/series-pulse.webp" alt="A curtain of glowing rainbow ribbons"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Torsade</b></td>
+    <td align="center"><b>Spirals</b></td>
+    <td align="center"><b>Pulse</b></td>
+  </tr>
+</table>
 
-## Audience measurement
+## Read the code of a sketch
 
-Visits are counted with [Umami](https://umami.is), self-hosted by the author
-(`insight.steevepommier.com`, the same instance as his other sites): no cookie,
-no cross-site identifier. The tracker tag is not in the sources: after the
-gallery is built, `scripts/inject-umami.js` writes it into every page of the
-built folder (`npm run umami:inject`), asking the tracker to honour Do Not
-Track and to drop the query and the fragment of an address.
+Each sketch is a folder, `sketches/<series>/<name>/`, and its drawing is in `index.js`. Nothing needs to be compiled.
+To play one on your computer, serve the repository's folder, then open
+`http://localhost:8000/sketches/flowers/flowers-v2-triple/`, for example:
 
-- The site's id in the Umami dashboard is in the script (`DEFAULT_WEBSITE_ID`);
-  `UMAMI_WEBSITE_ID` overrides it, and **empty, no page gets the tag** and
-  nothing is sent (`UMAMI_WEBSITE_ID= npm run umami:inject`).
-- `UMAMI_SRC` (the tracker's address) and `UMAMI_DOMAINS` (hosts allowed to
-  report, comma-separated: `art.steeve.website` and the GitHub Pages host by
-  default) override the other defaults; a host not listed
-  (localhost, a fork) loads the tracker but never counts.
+```bash
+python3 -m http.server
+```
 
-## Versions
+The repository weighs about 1.5 GB, so `git clone --depth 1` saves time.
 
-The gallery carries one version, `version` in `package.json`, shown at the
-foot of its page, written there by `scripts/build-gallery.js`; the sketch
-pages carry nothing. `CHANGELOG.md` says what each release brought;
-`.github/workflows/release.yml` tags and publishes each section once it
-reaches `main`, and `node .github/release.mjs check` holds the file to the
-version before a pull request is merged.
+How the gallery is built, deployed and measured is in [docs/gallery.md](docs/gallery.md), and what changed in the
+[changelog](CHANGELOG.md).
 
-## Licence
+## License
 
-MIT (`LICENSE`): the sketches, their runtime in `utils/` and the scripts are
-Steeve Pommier's own work. The libraries vendored in `libraries/` (p5.js,
-three.js, simplex-noise, webmidi, CCapture…) keep their authors' licences, and
-the typeface in `gallery/fonts/` is under the SIL Open Font License.
-
-## Development
-
-Node 26 (`.nvmrc`; 22 is the floor), npm with `package-lock.json`. `npm ci`,
-then `npm run gallery:build`, `npm run site:copy`, `npm run umami:inject`,
-`npm run icons:inject`, `npm run llms:build`: the built site is in `dist/`,
-to open with any static server.
-`npm run lint` runs Biome over `scripts/`, `gallery/` and `tests/` (the
-sketches and `utils/` are left as they were made, `biome.jsonc` says why);
-`npm test` runs Node's own test runner over `tests/` (no dependency).
-`.github/workflows/ci.yml` runs the lint, the tests and that build on every pull request
-and every push to `main`; Dependabot raises the dev dependencies and the
-workflows' actions weekly.
+[MIT](LICENSE) © [Steeve Pommier](https://steevepommier.com). The libraries in `libraries/` keep their authors' licenses,
+and the typeface in `gallery/fonts/` is under the SIL Open Font License.
